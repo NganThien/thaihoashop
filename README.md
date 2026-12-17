@@ -45,6 +45,7 @@ Toàn bộ cấu trúc cơ sở dữ liệu nằm trong thư mục [supabase/mig
 |---|---|
 | `20261127000000_khoi_tao.sql` | Nhóm món, món, hóa đơn, bảo mật, hàm tạo hóa đơn & thống kê, kho ảnh món, món mẫu |
 | `20261127110000_mua_hang.sql` | Mua hàng, danh mục hàng, đợt nấu, tính giá mâm, báo cáo lãi lỗ |
+| `20261217060000_thuc_don.sql` | Xóa món mẫu, thêm thực đơn thật (15 nhóm món) |
 
 Cách chạy: làm theo mục [Cập nhật cơ sở dữ liệu](#cập-nhật-cơ-sở-dữ-liệu-migration) bên dưới (lệnh `npx supabase db push` chạy hết các file theo thứ tự).
 
@@ -334,6 +335,7 @@ supabase/
   migrations/            Cấu trúc cơ sở dữ liệu, chạy theo thứ tự tên file (npx supabase db push)
     20261127000000_khoi_tao.sql   Bảng món, hóa đơn, bảo mật, hàm tạo hóa đơn & thống kê, kho ảnh, món mẫu
     20261127110000_mua_hang.sql   Bảng & hàm cho Mua hàng, Đợt nấu, tính giá mâm, báo cáo lãi lỗ
+    20261217060000_thuc_don.sql   Xóa món mẫu, thêm thực đơn thật
   config.toml            Cấu hình Supabase CLI (tạo bằng npx supabase init)
 .env.example             Mẫu file cấu hình kết nối Supabase
 netlify.toml             Cấu hình build cho Netlify
