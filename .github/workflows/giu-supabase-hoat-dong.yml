@@ -1,0 +1,42 @@
+# Cứ 2 ngày gọi Supabase một lần để project gói miễn phí không bị tạm dừng
+# (Supabase tự dừng project khi khoảng 7 ngày không có ai dùng).
+#
+# - Không đăng nhập, không đọc/sửa được dữ liệu: bảng "products" chỉ mở cho người
+#   đã đăng nhập, nên trả lời đúng là "permission denied" (mã 42501). Trả lời đó do
+#   chính cơ sở dữ liệu đưa ra, tức là cơ sở dữ liệu đang chạy.
+# - Khóa bên dưới là khóa công khai (publishable), vốn đã có sẵn trong trang web.
+#   KHÔNG BAO GIỜ đặt khóa secret / service_role vào đây.
+# - Tác vụ báo đỏ = Supabase không trả lời: vào Supabase xem có cần "Resume project".
+name: Giữ Supabase hoạt động
+
+on:
+  schedule:
+    - cron: '17 1 */2 * *' # 8h17 sáng giờ Việt Nam, 2 ngày một lần
+  workflow_dispatch: # nút "Run workflow" để chạy tay
+  push: # chạy thử ngay khi sửa chính file này
+    branches: [main]
+    paths: ['.github/workflows/giu-supabase-hoat-dong.yml']
+
+permissions: {}
+
+jobs:
+  goi-supabase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: https://wgvvhwzeroahgqqxxbyv.supabase.co
+      SUPABASE_KEY: sb_publishable_MMIcqDFFDSOdzpfr069tUQ_pNeySQ7f
+    steps:
+      - name: Gọi cơ sở dữ liệu
+        run: |
+          for lan in 1 2 3 4 5; do
+            tra_loi=$(curl -s -m 30 "$SUPABASE_URL/rest/v1/products?select=id&limit=1" -H "apikey: $SUPABASE_KEY" || true)
+            if echo "$tra_loi" | grep -q '"42501"'; then
+              echo "Supabase đang hoạt động."
+              exit 0
+            fi
+            echo "Lần $lan chưa được: $tra_loi"
+            sleep 30
+          done
+          echo "::error::Supabase không trả lời. Vào supabase.com xem project có bị tạm dừng không (Resume project)."
+          exit 1

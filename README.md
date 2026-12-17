@@ -258,7 +258,8 @@ Bảng tính giá chi tiết của **một** đợt (chia theo nhóm hàng + dan
 
 ### Lưu ý về gói miễn phí Supabase
 
-- Project miễn phí **bị tạm dừng nếu không có ai dùng trong 7 ngày**. Nếu shop nghỉ lâu, vào https://supabase.com mở project và bấm **Restore** – dữ liệu không mất.
+- Project miễn phí **bị tạm dừng nếu không có ai dùng trong 7 ngày**. Nếu shop nghỉ lâu, vào https://supabase.com mở project và bấm **Resume project** – dữ liệu không mất.
+- Tác vụ [giu-supabase-hoat-dong.yml](.github/workflows/giu-supabase-hoat-dong.yml) trên GitHub tự gọi Supabase 2 ngày một lần để hạn chế việc bị tạm dừng (Supabase không cam kết). Xem kết quả / chạy tay ở tab **Actions** trên GitHub. Nếu 60 ngày không có thay đổi code, GitHub tự tắt tác vụ: vào **Actions** → **Giữ Supabase hoạt động** → **Enable workflow** để bật lại.
 - Dung lượng miễn phí (500 MB dữ liệu, 1 GB ảnh) là dư dả cho shop nhỏ trong nhiều năm.
 
 ---
