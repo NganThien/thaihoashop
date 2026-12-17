@@ -340,6 +340,7 @@ supabase/
 .env.example             Mẫu file cấu hình kết nối Supabase
 netlify.toml             Cấu hình build cho Netlify
 public/_redirects        Cho phép mở trực tiếp các trang con trên Netlify
+public/logo.svg          Logo (favicon.svg: icon tab, apple-touch-icon.png: icon màn hình điện thoại)
 src/
   config.ts              Tên shop, lời cảm ơn trên hóa đơn
   types.ts               Kiểu dữ liệu

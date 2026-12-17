@@ -22,6 +22,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-teal-700 p-4">
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+        <img src="/logo.svg" alt="" width={144} height={144} className="mx-auto mb-3 h-36 w-36" />
         <h1 className="text-center text-2xl font-bold text-teal-700">{SHOP_NAME}</h1>
         <p className="mt-1 mb-6 text-center text-slate-500">Đăng nhập để bán hàng</p>
 

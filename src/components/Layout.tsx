@@ -40,7 +40,11 @@ export default function Layout() {
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 bg-teal-700 text-white shadow">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
-          <div className="text-lg font-bold whitespace-nowrap">{SHOP_NAME}</div>
+          <div className="flex shrink-0 items-center gap-2 text-lg font-bold whitespace-nowrap">
+            <img src="/logo.svg" alt="" width={44} height={44} className="h-11 w-11" />
+            {/* Màn hình vừa (1024-1279px): chỉ hiện logo để đủ chỗ cho menu */}
+            <span className="lg:hidden xl:inline">{SHOP_NAME}</span>
+          </div>
           <nav className="hidden min-w-0 flex-1 gap-1 overflow-x-auto lg:flex">
             {NAV.map((n) => (
               <NavLink
